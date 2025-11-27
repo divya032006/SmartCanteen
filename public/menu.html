@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Canteen - Menu</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+    .menu-card { padding: 15px; border: 1px solid #ddd; border-radius: 8px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+    .price { font-weight: bold; color: #a36e73; 
+    }
+    .cta2 {
+      display: inline-block;
+      background-color: #a5787a;
+      padding: 0.75rem 1.5rem;
+      color: white;
+  border-radius: 10px;
+  font-weight: bold;
+  text-decoration: none;
+  align-self: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SMART CANTEEN</div>
+    <nav id="user-nav">
+      <a href="main.html">Home</a>
+      <a id="my-orders-link" href="my-orders.html" class="hidden">My Orders</a>
+    </nav>
+  </header>
+  <h1>Our Menu</h1>
+  <div class="menu-grid" id="menuGrid">Loading menu...</div>
+
+  <script>
+    async function loadMenu() {
+      try {
+        const res = await fetch("http://localhost:5000/api/menu");
+        if (!res.ok) throw new Error("Failed to fetch menu");
+        const items = await res.json();
+
+        const menuGrid = document.getElementById("menuGrid");
+        menuGrid.innerHTML = "";
+
+        if (items.length === 0) {
+          menuGrid.innerHTML = "<p>No menu items available.</p>";
+          return;
+        }
+
+        items.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "menu-card";
+          card.innerHTML = `
+            <h3>${item.name}</h3>
+            <p class="price">₹${item.price}</p>
+            <p>${item.description || "No description"}</p>
+          `;
+          menuGrid.appendChild(card);
+        });
+      } catch (err) {
+        console.error("Error loading menu:", err);
+        document.getElementById("menuGrid").innerHTML = "<p>⚠ Failed to load menu</p>";
+      }
+    }
+    loadMenu();
+  </script>
+   <a href="order.html" class="cta2">Place order</a>
+</body>
+</html>

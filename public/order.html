@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Smart Canteen - Place Order</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; 
+    background: linear-gradient(to bottom, #f1bca8 0%, #d6dda3 100%);}
+    .menu-grid { display: flex; flex-wrap: wrap; gap: 15px; color: #b86c6c;}
+    .menu-card { border: 1px solid #b86c6c; border-radius: 8px; padding: 15px; width: 200px; text-align: center; }
+    .menu-card h3 { margin: 5px 0; }
+    .menu-card p { margin: 5px 0; }
+    button { padding: 5px 10px; margin-top: 5px; cursor: pointer; }
+    .cart { margin-top: 30px;}
+    .cart-item { display: flex; justify-content: space-between; margin: 5px 0; }
+    #placeOrderBtn { margin-top: 10px; padding: 10px 15px; font-size: 16px; }
+  </style>
+</head>
+<body>
+<header>
+    <div class="logo">SMART CANTEEN</div>
+    <nav id="user-nav">
+      <a href="main.html">Home</a>
+      <a id="my-orders-link" href="my-orders.html" class="hidden">My Orders</a>
+    </nav>
+</header>
+<h1>Our Menu</h1>
+<div class="menu-grid" id="menuGrid"></div>
+
+<h2>Cart</h2>
+<div class="cart" id="cart"></div>
+<button id="placeOrderBtn">Place Order</button>
+<p id="msg"></p>
+
+<script>
+  let menuItems = [];
+  let cart = [];
+
+  // Load menu items from backend
+  async function loadMenu() {
+    const res = await fetch("http://localhost:5000/api/menu");
+    menuItems = await res.json();
+    const menuGrid = document.getElementById("menuGrid");
+    menuGrid.innerHTML = "";
+
+    menuItems.forEach(item => {
+      const card = document.createElement("div");
+      card.className = "menu-card";
+      card.innerHTML = `
+        <h3>${item.name}</h3>
+        <p>₹${item.price}</p>
+        <p>${item.description}</p>
+        <button onclick="addToCart(${item.id})">Add to Cart</button>
+      `;
+      menuGrid.appendChild(card);
+    });
+  }
+
+  // Add item to cart
+  function addToCart(id) {
+    const item = menuItems.find(i => i.id === id);
+    const cartItem = cart.find(c => c.id === id);
+    if (cartItem) {
+      cartItem.quantity += 1;
+    } else {
+      cart.push({ ...item, quantity: 1 });
+    }
+    renderCart();
+  }
+
+  // Render cart
+  function renderCart() {
+    const cartDiv = document.getElementById("cart");
+    cartDiv.innerHTML = "";
+    cart.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "cart-item";
+      div.innerHTML = `
+        <span>${item.name} x ${item.quantity}</span>
+        <button onclick="removeFromCart(${item.id})">Remove</button>
+      `;
+      cartDiv.appendChild(div);
+    });
+  }
+
+  // Remove item from cart
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    renderCart();
+  }
+
+  // Place order
+  document.getElementById("placeOrderBtn").addEventListener("click", async () => {
+    if (cart.length === 0) {
+      alert("Cart is empty!");
+      return;
+    }
+    const userId = localStorage.getItem("userId");
+if (!userId) {
+  alert("You must be logged in to place an order.");
+  return;
+}
+
+for (const item of cart) {
+  await fetch("http://localhost:5000/api/orders", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      user_id: userId,
+      item_id: item.id,
+      quantity: item.quantity
+    })
+  });
+}
+
+    cart = [];
+    renderCart();
+    document.getElementById("msg").textContent = "✅ Order placed successfully!";
+  });
+
+  loadMenu();
+</script>
+
+</body>
+</html>
+

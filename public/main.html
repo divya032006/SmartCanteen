@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART CANTEEN | Order Food in College</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .card {
+      font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+      background-color: rgb(245, 124, 76);
+    }
+    .hidden {
+      display: none;
+    }
+    .header-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-user-profile h2 {
+      font-size: 1.2rem;
+    }
+    .logout-btn {
+      padding: 0.5rem 1rem;
+      background-color: #f44336;
+      border: none;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .cta1 {
+      display: inline-flexbox;
+      background-color: #e27a88ee;
+      padding: 0.25rem 0.5rem;
+      color: white;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+    .hero{
+        background: url('food-banner.jpg') ;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">SMART CANTEEN</div>
+    <nav id="user-nav">
+      <a href="main.html">Home</a>
+      <a id="my-orders-link" href="my-orders.html" class="hidden">My Orders</a>
+    </nav>
+    <!-- Login/Signup buttons or user profile goes here -->
+    <div id="header-auth">
+      <a href="index.html" class="cta1">Login</a>
+      <a href="signup.html" class="cta1">Sign Up</a>
+    </div>
+  </header>
+  
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Hungry on Campus?</h1>
+      <h2>Lets order something tempting and delicious, all yours is here !!!</h2>
+    </div>
+  </section>
+
+  <section class="categories">
+    <h2>Popular Categories</h2>
+    <div class="grid">
+      <div class="card">Fast Food</div>
+      <div class="card">Drinks</div>
+      <div class="card">Meals</div>
+      <div class="card">Snacks</div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div>📱 Browse Menus</div>
+      <div>🛒 Place Order</div>
+      <div>📍 Pick up / Deliver</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 SMART CANTEEN | Made with ❤️ </p>
+  </footer>
+
+</body>
+</html>
